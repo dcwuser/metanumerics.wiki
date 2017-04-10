@@ -1,5 +1,6 @@
-You have some _bi-variate_ data; that is, for each measurement you have an X-value and a Y-value. You want to know the line that best predicts Y from X. This is called simple linear regression, and Meta.Numerics can do it for you. Here is some sample code:
+You have some _bi-variate_ data; that is, for each measurement you have an x-value and a y-value. You want to know the line that best predicts y from x. This is called simple linear regression, and Meta.Numerics can do it for you. Here is some sample code:
 
+    using Meta.Numerics;
     using Meta.Numerics.Statistics;
 
        // sample is a BivariateSample that you have populated with data
@@ -31,6 +32,8 @@ Yes! Here is some sample code:
        Console.WriteLine("Residual   dof = {0} SS = {1}", anova.Residual.DegreesOfFreedom, anova.Residual,SumOfSquares);
        Console.WriteLine("Total      dof = {0} SS = {1}", anova.Total.DegreesOfFreedom, anova.Total.SumOfSquares);
 
+Why, by the way, do you want an ANOVA table? Statistics programs print them out, and people appear to feel duty-bound to copy them. But have you ever used anything besides the P-value of the corresponding F-test to draw some conclusion?
+
 ### Can I get confidence intervals on the slope and intercept?
 Yes! Here is some sample code:
 
@@ -48,5 +51,16 @@ vector. Here is some sample code:
 
 For a simple linear fit, the 0th index corresponds to the intercept and the 1st index corresponds to the slope.
 
+### Can I get residuals?
+Yes! Here is some sample code:
+
+        BivariateSample residuals = result.Residuals();
+
+### Can I get a predicted value for a new x?
+Yes! Here is some sample code:
+
+        // Get a predicted y, with error bar, for a new x
+        UncertainValue y = result.Predict(x);
+
 ### Can I do more complicated regressions?
-Yes! On bi-variate data, you can also do polynomial regression, non-linear regression to an arbitrary, parameterized function, and linear logistic regression. If you have multi-variate data, you can do multi-variate linear regression and multi-variate linear logistic regression. If you have error bars on your Y-data you can use the UncertainSample class to fit to constants, lines, polynomials, linear combinations of arbitrary functions, and arbitrary, parameterized functions.
+Yes! On bi-variate data, you can also do polynomial regression, non-linear regression to an arbitrary, parameterized function, and linear logistic regression. If you have multi-variate data, you can do multi-variate linear regression and multi-variate linear logistic regression. If you have error bars on your y-data you can use the UncertainSample class to fit to constants, lines, polynomials, linear combinations of arbitrary functions, and arbitrary, parameterized functions.
