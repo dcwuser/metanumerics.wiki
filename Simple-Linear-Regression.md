@@ -29,7 +29,7 @@ Yes! Here is some sample code:
        // Print out an ANOVA table showing the data behind the F-test.
        OneWayAnovaResult anova = result.Anova;
        Console.WriteLine("Regression dof = {0} SS = {1}", anova.Factor.DegreesOfFreedom, anova.Factor.SumOfSquares);
-       Console.WriteLine("Residual   dof = {0} SS = {1}", anova.Residual.DegreesOfFreedom, anova.Residual,SumOfSquares);
+       Console.WriteLine("Residual   dof = {0} SS = {1}", anova.Residual.DegreesOfFreedom, anova.Residual.SumOfSquares);
        Console.WriteLine("Total      dof = {0} SS = {1}", anova.Total.DegreesOfFreedom, anova.Total.SumOfSquares);
 
 Why, by the way, do you want an ANOVA table? Statistics programs print them out, and people appear to feel duty-bound to copy them. But have you ever used anything besides the P-value of the corresponding F-test to draw some conclusion?
