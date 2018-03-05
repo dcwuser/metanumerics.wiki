@@ -2,8 +2,12 @@
   * Tutorials
     * Functions
       * [[Compute a Special Function]]
-    * Analysis
+    * Numerical Analysis
       * [[Evaluate An Integral]]
+    * [[Data Wrangling]]
+      * Importing data
+      * Manipulating data
+      * Analyzing data
     * Statistics
       * [[Compare Two Samples]]
       * [[Simple Linear Regression]]
