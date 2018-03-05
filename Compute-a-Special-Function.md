@@ -1,5 +1,6 @@
 The Meta.Numerics.Functions namespace contains classes and methods for computing the values of special functions. Here is some example code computing some special function values:
 
+```c#
     using Meta.Numerics;
     using Meta.Numerics.Functions;
 
@@ -17,6 +18,7 @@ The Meta.Numerics.Functions namespace contains classes and methods for computing
 
         // Compute the 100th central binomial coefficient
         double c = AdvancedIntegerMath.BinomialCoefficient(100, 50);
+```
 
 Most special functions are defined as static methods on static classes analogous to .NET's built-in [System.Math](https://msdn.microsoft.com/en-us/library/system.math) class. Functions of real numbers are mostly in the AdvancedMath class. Functions of complex numbers are mostly in the AdvancedIntegerMath class. Functions of complex numbers are mostly in the AdvancedComplexMath class.
 
@@ -33,4 +35,4 @@ Most returned values are accurate to nearly full precision. In practice, that me
 Some of the special functions (e.g. Bessel functions, Coulomb functions, Airy functions) are solutions to second order linear differential equations. The theory of differential equations guarantees that there are two independent solutions to such an equation, and many applications require knowing the values for both of these solutions and their derivatives at a given point. For such functions, Meta.Numerics wraps up all four of these values in a SolutionPair object.
 
 ### Why are integer-valued functions returned as floating point numbers?
-The Meta.Numerics methods that compute many integer functions that are guaranteed to have integer values (e.g. Factorial, BinomialCoefficient, BellNumber) return doubles. This is because the values of these function increase rapidly beyond the range of the built-in integer types. If Factorial returned a long, for example, we could only compute values up to 20!; by returning a double, we can give you values up to 170!
+The Meta.Numerics methods for computing many integer-valued functions (e.g. Factorial, BinomialCoefficient, BellNumber) return doubles. This is because the values of these function increase rapidly beyond the range of the built-in integer types. If Factorial returned a long, for example, we could only compute values up to 20!; by returning a double, we can give you values up to 170!
