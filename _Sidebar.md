@@ -2,7 +2,7 @@
   * Tutorials
     * Functions
       * [[Compute a Special Function]]
-    * Numerical Analysis
+    * [[Numerical Analysis]]
       * [[Evaluate An Integral]]
     * [[Data Wrangling]]
       * Importing data
