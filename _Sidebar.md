@@ -2,8 +2,10 @@
   * Tutorials
     * Functions
       * [[Compute a Special Function]]
+      * Work with Permutations
     * [[Numerical Analysis]]
       * [[Evaluate An Integral]]
+      * [[Find a Maximum or Minimum]]
     * [[Data Wrangling]]
       * Importing data
       * Manipulating data
@@ -11,6 +13,11 @@
     * Statistics
       * [[Compare Two Samples]]
       * [[Simple Linear Regression]]
+      * ANOVA
+      * Multiple Regression
+      * Logistic Regression
+      * Time Series Analysis
+      * Fitting to a Distribution
     * Distributions
       * [[Generate Random Numbers from a Distribution]]
     * Matrices
