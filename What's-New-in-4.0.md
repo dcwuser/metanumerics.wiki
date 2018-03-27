@@ -1,0 +1,13 @@
+New functionality in 4.0 includes:
+
+* In Meta.Numerics.Data, we have provided a data wrangling system based on a strongly-typed adaptation of the column-oriented data frame concept popularized by R and Python. For an introductory tutorial, see [Data Wrangling].
+
+* In Meta.Numerics.Statistics, we have added extension methods that allow analysis of data in any collection type, including columns of frames from the Meta.Numerics.Data namespace. Most fit methods return dedicated result types with much richer, more easily accessible data about the fit, including named parameters, residuals, predictions, and ANOVAs. We have also added the Shapiro-Francia test of normality, and the hypergeometric discrete distribution.
+
+* In Meta.Numerics.Extended, we have supplied a double-double structure that allows you to do floating point computations with up to 31-digit accuracy.
+
+* In Meta.Numerics.Functions, we have added the Gauss hypergeometric function for real variables.
+
+* In Meta.Numerics.Analysis, we have introduced dedicated settings types that allow for more fine-grained control of evaluation, and for monitoring the progress of analysis methods by subscribing to regular progress reports as algorithms progress.
+
+As always for a new major version, we allow breaking changes to improve our API. There are quite a few breaking changes in this version, but all the old functionality still exists and porting your code should be straightforward. Most of the breaking changes will occur in situations in which we have made return types and arguments use more specific, dedicated types. In these cases, you will need to adjust your code to use the new type and its properties. In most cases, it should then actually become easier to get to the information you want, because the new type will expose it as a clearly named, dedicated property.
