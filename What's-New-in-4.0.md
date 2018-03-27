@@ -10,4 +10,6 @@ New functionality in 4.0 includes:
 
 * In Meta.Numerics.Analysis, we have introduced dedicated settings types that allow for more fine-grained control of evaluation, and for monitoring the progress of analysis methods by subscribing to regular progress reports as algorithms progress.
 
+Meta.Numerics 4.0 targets .NET Standard 1.1, which means that it can be consumed by both .NET Core applications and .NET Framework applications using the 4.0 or higher version of the framework.
+
 As always for a new major version, we allow breaking changes to improve our API. There are quite a few breaking changes in this version, but all the old functionality still exists and porting your code should be straightforward. Most of the breaking changes will occur in situations in which we have made return types and arguments use more specific, dedicated types. In these cases, you will need to adjust your code to use the new type and its properties. In most cases, it should then actually become easier to get to the information you want, because the new type will expose it as a clearly named, dedicated property.
