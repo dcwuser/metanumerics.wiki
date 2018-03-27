@@ -1,4 +1,6 @@
 [[Home]]
+  * What's New
+    * [[What's new in 4.0]]
   * Tutorials
     * Functions
       * [[Compute a Special Function]]
