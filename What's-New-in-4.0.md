@@ -1,6 +1,6 @@
 New functionality in 4.0 includes:
 
-* In Meta.Numerics.Data, we have provided a data wrangling system based on a strongly-typed adaptation of the column-oriented data frame concept popularized by R and Python. For an introductory tutorial, see [Data Wrangling].
+* In Meta.Numerics.Data, we have provided a data wrangling system based on a strongly-typed adaptation of the column-oriented data frame concept popularized by R and Python. For an introductory tutorial, see [[Data Wrangling]].
 
 * In Meta.Numerics.Statistics, we have added extension methods that allow analysis of data in any collection type, including columns of frames from the Meta.Numerics.Data namespace. Most fit methods return dedicated result types with much richer, more easily accessible data about the fit, including named parameters, residuals, predictions, and ANOVAs. We have also added the Shapiro-Francia test of normality, and the hypergeometric discrete distribution.
 
