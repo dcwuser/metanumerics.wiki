@@ -9,8 +9,8 @@
       * [[Evaluate An Integral]]
       * [[Find a Maximum or Minimum]]
     * [[Data Wrangling]]
-      * Importing data
-      * Manipulating data
+      * [[Importing data]]
+      * [[Manipulating data]]
       * Analyzing data
     * Statistics
       * [[Compare Two Samples]]
