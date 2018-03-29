@@ -11,7 +11,7 @@
     * [[Data Wrangling]]
       * [[Importing data]]
       * [[Manipulating data]]
-      * Analyzing data
+      * [[Analyzing data]]
     * Statistics
       * [[Compare Two Samples]]
       * [[Simple Linear Regression]]
