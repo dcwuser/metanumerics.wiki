@@ -1,18 +1,16 @@
-All the distributions in the Meta.Numerics.Statistics.Distributions namespace have a GetRandomValue method that generates deviates distributed according to the distribution. Here is an example that generates 100 normal deviates, and puts them into a Sample.
+Every distributions in the Meta.Numerics.Statistics.Distributions namespace has a GetRandomValue method that generates deviates distributed according to the distribution. Here is example code that generates 100 normal deviates:
+```c#
+using System;
+using Meta.Numerics.Statistics.Distributions;
 
-    using Meta.Numerics.Statistics;
-    using Meta.Numerics.Statistics.Distributions;
-
-        Distribution distribution = new NormalDistribution(-1.0, 2.0);
-
-        Sample sample = new Sample();
-        Random rng = new Random(1);
-        for (int i = 0; i < 100; i++)
-        {
-            double value = distribution.GetRandomValue(rng);
-            sample.Add(value);
-        }
-
+Distribution distribution = new NormalDistribution(-1.0, 2.0);
+Random rng = new Random(1);
+List<double> sample = new List<double>();
+for (int i = 0; i < 100; i++) {
+    double value = distribution.GetRandomValue(rng);
+    sample.Add(value);
+}
+```
 Most of the generators use optimized implementations that are extremely fast.
 
 ### Why do I need the Random class?
