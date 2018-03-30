@@ -75,6 +75,23 @@ Console.WriteLine($"Male incidence: {contingency.ProbabilityOfColumnConditionalO
 ```
 
 ### How do I analyze multiple columns of data as a multivariate sample?
+
+```c#
+Here is some code to produce a linear model that uses both height and weight
+to try to predict our boolean test result:
+MultiLinearLogisticRegressionResult logistic = 
+    table["Result"].As<bool>().MultiLinearLogisticRegression(
+        table["Height"].As<double>(), table["Weight"].As<double>()
+    );
+foreach(Parameter parameter in logistic.Parameters) {
+    Console.WriteLine($"{parameter.Name} = {parameter.Estimate}");
+}
+```
+Note again the use of an extension methods makes the code visually mirror the mathematical formulation
+of our model as _output_ ~ _function_ of _inputs_. Note also that the parameter names are auto-magically
+constructed from the column names, which makes it easy to see which parameter is the coefficient of which
+column.
+
 multivariate regression, means clustering
 
 ### How do I analyze a column of data as a time series?
