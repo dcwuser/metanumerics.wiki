@@ -72,17 +72,44 @@ IntegrationResult infinite = FunctionMath.Integrate(
     x => Math.Exp(-x* x), Double.NegativeInfinity, Double.PositiveInfinity
 );
 ```
-### Can you monitor the progress of an integral?
+### Can I monitor the progress integration?
 Yes! In the IntegrationSettings object, set the Listener property to an Action<IntegrationResult> delgate
 (a function that accepts one IntegrationResult argument and has no return value).
 Your listener will be called periodically as  the integral is evaluated, allowing you to monitor the
 number of evaluations and precision achieved before the termination criteria are met.
-Here is our original example integral with a monitor
+
+Here is a monster-example which pulls it all together to monitor progress toward the numerical
+evaluation of a [Box integral](http://www.davidhbailey.com/dhbpapers/boxintegrals.pdf): the six-dimensional
+integral that measures the average distance between two points in the unit cube:
 ```c#
-IntegrationResult i = FunctionMath.Integrate(
-    x => Math.Sqrt(1.0 - x * x), -1.0, +1.0,
-    new IntegrationSettings() { Listener = r => {
-        Console.WriteLine($"After {r.EvaluationCount} evaluations, estimate is {r.Estimate}.");
-    }}
-);
+using System;
+using Meta.Numerics;
+using Meta.Numerics.Analysis;
+using Meta.Numerics.Matrices;
+
+Func<IReadOnlyList<double>,double> distance = z => {
+    ColumnVector x = new ColumnVector(z[0], z[1], z[2]);
+    ColumnVector y = new ColumnVector(z[3], z[4], z[5]);
+    ColumnVector d = x - y;
+    return(d.Norm());
+};
+
+Interval oneBox = Interval.FromEndpoints(0.0, 1.0);
+Interval[] sixBox = new Interval[] { oneBox, oneBox, oneBox, oneBox, oneBox, oneBox };
+
+IntegrationSettings settings= new IntegrationSettings() {
+    RelativePrecision = 1.0E-4,
+    AbsolutePrecision = 0.0,
+    Listener = r => {
+        Console.WriteLine($"Estimate is {r.Estimate} after {r.EvaluationCount} evaluations.");
+    }
+};
+
+IntegrationResult numeric = MultiFunctionMath.Integrate(distance, sixBox, settings);
+Console.WriteLine($"The average distance between two points in a cube is {numeric.Estimate}.");
+
+double analytic = 4.0 / 105.0 + 17.0 / 105.0 * Math.Sqrt(2.0) - 2.0 / 35.0 * Math.Sqrt(3.0)
+    + Math.Log(1.0 + Math.Sqrt(2.0)) / 5.0 + 2.0 / 5.0 * Math.Log(2.0 + Math.Sqrt(3.0))
+    - Math.PI / 15.0;
+Console.WriteLine($"The analytic result is {analytic}.");
 ```
