@@ -50,7 +50,9 @@ are no problem:
 ```c#
 // This integrand has a log singularity at x = 0.
 // The value of this integral is the Catalan constant.
-IntegrationResult soft = FunctionMath.Integrate(x => -Math.Log(x) / (1.0 + x * x), 0.0, 1.0);
+IntegrationResult soft = FunctionMath.Integrate(
+    x => -Math.Log(x) / (1.0 + x * x), 0.0, 1.0
+);
 ```
 Harder singularities (power laws close to the 1/x limit of integrability) can also be integrated, but
 only as long as precision requirements aren't too high:
