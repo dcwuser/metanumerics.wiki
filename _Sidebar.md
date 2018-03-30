@@ -16,6 +16,7 @@
       * [[Compare Two Samples]]
       * [[Simple Linear Regression]]
       * ANOVA
+      * [[Association]]
       * Multiple Regression
       * Logistic Regression
       * Time Series Analysis
