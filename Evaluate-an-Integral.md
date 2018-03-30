@@ -72,8 +72,8 @@ IntegrationResult infinite = FunctionMath.Integrate(
     x => Math.Exp(-x* x), Double.NegativeInfinity, Double.PositiveInfinity
 );
 ```
-### Can I monitor the progress integration?
-Yes! In the IntegrationSettings object, set the Listener property to an Action<IntegrationResult> delgate
+### Can I monitor the progress of integration?
+Yes! In the IntegrationSettings object, set the Listener property to an Action<IntegrationResult> delegate
 (a function that accepts one IntegrationResult argument and has no return value).
 Your listener will be called periodically as  the integral is evaluated, allowing you to monitor the
 number of evaluations and precision achieved before the termination criteria are met.
@@ -101,12 +101,12 @@ IntegrationSettings settings= new IntegrationSettings() {
     RelativePrecision = 1.0E-4,
     AbsolutePrecision = 0.0,
     Listener = r => {
-        Console.WriteLine($"Estimate is {r.Estimate} after {r.EvaluationCount} evaluations.");
+        Console.WriteLine($"Estimate {r.Estimate} after {r.EvaluationCount} evaluations.");
     }
 };
 
 IntegrationResult numeric = MultiFunctionMath.Integrate(distance, sixBox, settings);
-Console.WriteLine($"The average distance between two points in a cube is {numeric.Estimate}.");
+Console.WriteLine($"The numeric result is {numeric.Estimate}.");
 
 double analytic = 4.0 / 105.0 + 17.0 / 105.0 * Math.Sqrt(2.0) - 2.0 / 35.0 * Math.Sqrt(3.0)
     + Math.Log(1.0 + Math.Sqrt(2.0)) / 5.0 + 2.0 / 5.0 * Math.Log(2.0 + Math.Sqrt(3.0))
