@@ -6,7 +6,7 @@ using Meta.Numerics;
 using Meta.Numerics.Analysis;
 
 // This is the area of the upper half-circle, so the value should be pi/2.
-IntegrationResult i = FunctionMath.Integrate( x => Math.Sqrt(1.0 - x * x), -1.0, +1.0);
+IntegrationResult i = FunctionMath.Integrate(x => Math.Sqrt(1.0 - x * x), -1.0, +1.0);
 Console.WriteLine($"i = {i.Estimate} after {i.EvaluationCount} evaluations.");
 
 ```
@@ -25,7 +25,7 @@ To do multidimensional integrals: use the MultiFunctionMath class instead of the
 
 ### How can I change the target precision?
 Use the overloads that accept IntegrationSettings parameters and pass them a settings object that
-specifies your desired precision. Here is our half-circle integral evaluated to just 0.1% accuracy, which
+specifies your desired precision. Here is our half-circle integral evaluated to just 0.01% accuracy, which
 will require many fewer function evaluations:
 ```c#
 IntegrationResult i = FunctionMath.Integrate(
@@ -50,9 +50,7 @@ are no problem:
 ```c#
 // This integrand has a log singularity at x = 0.
 // The value of this integral is the Catalan constant.
-IntegrationResult soft = FunctionMath.Integrate(
-    x => -Math.Log(x) / (1.0 + x * x), 0.0, 1.0
-);
+IntegrationResult soft = FunctionMath.Integrate(x => -Math.Log(x) / (1.0 + x * x), 0.0, 1.0);
 ```
 Harder singularities (power laws close to the 1/x limit of integrability) can also be integrated, but
 only as long as precision requirements aren't too high:
