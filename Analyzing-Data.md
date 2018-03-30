@@ -47,8 +47,10 @@ Console.WriteLine($"Estimated population standard deviation = {summary.Populatio
 ### How do I analyze columns of data as distinct samples?
 Let's see if the height differences between men and women are statistically significant by performing a t-test:
 ```c#
-IReadOnlyList<double> maleHeights = table.Where<string>("Sex", s => s == "M").Columns["Height"].As<double>();
-IReadOnlyList<double> femaleHeights = table.Where<string>("Sex", s => s == "F").Columns["Height"].As<double>();
+IReadOnlyList<double> maleHeights =
+    table.Where<string>("Sex", s => s == "M").Columns["Height"].As<double>();
+IReadOnlyList<double> femaleHeights =
+    table.Where<string>("Sex", s => s == "F").Columns["Height"].As<double>();
 TestResult test = Univariate.StudentTTest(maleHeights, femaleHeights);
 Console.WriteLine($"t = {test.Statistic}, P = {test.Probability}");
 ```
@@ -56,7 +58,8 @@ Console.WriteLine($"t = {test.Statistic}, P = {test.Probability}");
 ### How do I analyze two columns of data as a bivariate sample?
 Let's see how well we can predict weight as a linear function of height:
 ```c#
-LinearRegressionResult fit = table["Height"].As<double>().LinearRegression(table["Weight"].As<double>());
+LinearRegressionResult fit =
+    table["Height"].As<double>().LinearRegression(table["Weight"].As<double>());
 Console.WriteLine($"Best fit linear model is weight = ({fit.Slope}) * height + ({fit.Intercept}).");
 Console.WriteLine($"Model explains {fit.RSquared * 100.0}% of variation.");
 ```
@@ -66,7 +69,8 @@ code to visually reflect the mathematical relationship implied by the model: _ou
 ### How do I produce cross-tabs?
 Here is some code that produces a contingency table summarizing the test results for male and female subjects:
 ```c#
-ContingencyTable<string, bool> contingency = Bivariate.Crosstabs(table["Sex"].As<string>(), table["Result"].As<bool>());
+ContingencyTable<string, bool> contingency =
+    Bivariate.Crosstabs(table["Sex"].As<string>(), table["Result"].As<bool>());
 Console.WriteLine($"Male incidence: {contingency.ProbabilityOfColumnConditionalOnRow(true, "M")}");
 ```
 
