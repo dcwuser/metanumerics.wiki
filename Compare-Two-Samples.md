@@ -33,7 +33,7 @@ The P-value is the chance that the observed medians differ by as much as they do
 ### Komgororov-Smirnov Test
 The Kolmogorov-Smirnov (KS) test looks for any change in the shape of the distribution of values between the two samples.
 ```c#
-TestResult kolmogorov = Sample.KolmogorovSmirnovTest(a, b);
+TestResult kolmogorov = Univariate.KolmogorovSmirnovTest(a, b);
 Console.WriteLine($"D = {kolmogorov.Statistic}, P = {kolmogorov.Probability}");
 ```
 The P-value is the chance that the D-statistic measuring the difference between the two distributions has a value as large as it does, if the samples are actually drawn from the same population.
@@ -41,6 +41,9 @@ The P-value is the chance that the D-statistic measuring the difference between 
 ### What about test sided-ness?
 
 ### What about more than two samples?
+The generalization of the t-test to more than two samples is the ANOVA.
+Meta-Numerics supports both one-way and two-way ANOVAs.
+The generalization of the Mann-Whitney test to more than two samples is the Kruskal-Wallis test. Meta.Numerics can do that, too.
 
 ### Warn me again about statistical significance.
 
