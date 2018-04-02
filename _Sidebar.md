@@ -4,10 +4,11 @@
   * Tutorials
     * Functions
       * [[Compute a Special Function]]
-      * Work with Permutations
     * [[Numerical Analysis]]
       * [[Evaluate An Integral]]
       * [[Find a Maximum or Minimum]]
+      * Solve an Equation
+      * Integrate a Differential Equation
     * [[Data Wrangling]]
       * [[Importing data]]
       * [[Manipulating data]]
@@ -17,12 +18,22 @@
       * [[Simple Linear Regression]]
       * ANOVA
       * [[Association]]
+      * Contingency Tables
       * Multiple Regression
       * Logistic Regression
       * Time Series Analysis
       * Fitting to a Distribution
     * Distributions
       * [[Generate Random Numbers from a Distribution]]
-    * Matrices
+    * Specialized Mathematical Objects
+      * Linear Algebra
+        * Vectors and Matrices
+        * Linear Systems
+        * Eigenvalues
+      * Polynomials
+      * Permutations
+      * Integer Partitions
+      * Uncertain Values
+      * Extended Precision
   * Project
     * [[Versioning]]
