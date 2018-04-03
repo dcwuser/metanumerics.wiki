@@ -1,19 +1,19 @@
 Finding a maximum or minimum is an extremely common practical scenario. Here's some code that finds the
-the minimum in the first period of the sine function:
+the maximum in the first period of the sine function:
 ```c#
 using System;
 using Meta.Numerics;
 using Meta.Numerics.Analysis;
 
 Interval range = Interval.FromEndpoints(0.0, 6.28);
-Extremum min = FunctionMath.FindMinimum(x => Math.Sin(x), range);
-Console.WriteLine($"Found minimum of {min.Value} at {min.Location}.");
+Extremum min = FunctionMath.FindMaximum(x => Math.Sin(x), range);
+Console.WriteLine($"Found maximum of {min.Value} at {min.Location}.");
 Console.WriteLine($"Required {min.EvaluationCount} evaluations.");
 ```
-To find the maximum instead of the minimum use FunctionMath.FindMaximum.
+To find the minimum instead of the maximum use FunctionMath.FindMinimum.
 
 ### Why is the location not accurate to full precision?
-The location should returned should be very close to 3/2 pi = 4.71238898038469, but likely still off
+The location should returned should be very close to pi/2 = 1.5707963267948966, but likely still off
 in the last 8 or so digits. Isn't Meta.Numerics supposed to achieve nearly full (16-digit) precision?
 
 It is, but for minimum-finding it runs up against a fundamental limitation of floating-point. A typical minimum
@@ -127,7 +127,7 @@ MultiExtremumSettings roughSettings = new MultiExtremumSettings() {
         Console.WriteLine($"Minimum {r.Value} after {r.EvaluationCount} evaluations.");
     }
 };
-MultiExtremum roughThompson = MultiFunctionMath.FindGlobalMinimum(thompson, box, roughSettings);
+MultiExtremum rough = MultiFunctionMath.FindGlobalMinimum(thompson, box, roughSettings);
 
 // Use settings to monitor progress toward a refined solution.
 MultiExtremumSettings refinedSettings = new MultiExtremumSettings() {
@@ -136,10 +136,10 @@ MultiExtremumSettings refinedSettings = new MultiExtremumSettings() {
         Console.WriteLine($"Minimum {r.Value} after {r.EvaluationCount} evaluations.");
     }
 };
-MultiExtremum refinedThompson = MultiFunctionMath.FindLocalMinimum(thompson, roughThompson.Location, refinedSettings);
+MultiExtremum refined = MultiFunctionMath.FindLocalMinimum(thompson, rough.Location, refinedSettings);
 
-Console.WriteLine($"Minimum potential energy {refinedThompson.Value}.");
-Console.WriteLine($"Required {roughThompson.EvaluationCount} + {refinedThompson.EvaluationCount} evaluations.");
+Console.WriteLine($"Minimum potential energy {refined.Value}.");
+Console.WriteLine($"Required {rough.EvaluationCount} + {refined.EvaluationCount} evaluations.");
 ```
-Note that we have used the very useful trick of first calling FindGlobalMinimum with a very low precision target
+Notice that we have used the very useful trick of first calling FindGlobalMinimum with a very low precision target
 to get close to the global minimum, then calling FindLocalMinimum with a high precision target and the minimum found by FindGlobalMinimum as a starting point to vastly improve the accuracy of the minimum.
