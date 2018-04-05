@@ -18,7 +18,7 @@
       * [[Simple Linear Regression]]
       * ANOVA
       * [[Association]]
-      * Contingency Tables
+      * [[Contingency Tables]]
       * Multiple Regression
       * Logistic Regression
       * Time Series Analysis
