@@ -6,9 +6,8 @@ subject either has the underlying condition (True) or does not (False). Here is 
 
 |  Test \ Actual | True | False |
 | --------- | -----|-------|
-| **P** | 19   | 21   |
-| **N** | 6    | 954  |
-
+| **P** | 35   | 65   |
+| **N** | 4    | 896  |
 
 ### How do I create a contingency table from count data?
 Very easily:
@@ -30,15 +29,16 @@ Just give the constructor two lists with the distinct instances that will be the
 If you have the data columns, just give them to the Bivariate.Crosstabs method and it will compute your
 contingency table. For example:
 ```c#
-string[] x = new string[] { "N", "P", "N", "N", "P", "N", "N", "N" };
-string[] y = new string[] { false, false, false, true, true, false, false };
+using System.Collections.Generic;
 
+IReadOnlyList<string> x = new string[] { "N", "P", "N", "N", "P", "N", "N", "N", "P" };
+IReadOnlyList<bool> y = new bool[] { false, false, false, true, true, false, false, false, true };
 ContingencyTable<string, bool> contingencyFromLists = Bivariate.Crosstabs(x, y);
 ```
 Notice that both the constructor and the Crosstabs methods take lists of objects, so don't confuse them.
 The constructor takes lists of distinct values that form the row and column labels, and initializes
-all counts to zero. The Crosstabs method takes (typically much longer) lists of paired measurements (which
-typically occur multiple times). It extracts the column labels and computes the counts.
+all counts to zero. The Crosstabs method takes (usually much longer) lists of paired measurements (which
+typically include repeats). It extracts the column labels and computes the counts.
 
 ### How do I obtain row and column totals?
 Very easily:
@@ -116,3 +116,6 @@ Notice that we give you an estimate with uncertainty. For any table with a stati
 association between rows and columns, the error bars should exclude 0 for the log odds ratio.
 
 ### What about contingency tables larger than 2X2
+No problem. You can construct and manipulate the in exactly the same ways. The only different is the Binary
+property, which is used to access the API surface specific to 2X2 tables, is not available. If you try to
+access the Binary property on a non-binary table, you will get an InvalidOperationException.
