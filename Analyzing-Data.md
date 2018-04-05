@@ -32,18 +32,14 @@ FrameColumn alsoHeightsColumn = table["Height"];
 You can get column properties such as Count and StorageType from a FrameColumn object. You can also get individual
 column values, but only as objects. To get a column as an IReadOnlyList of a given type, use the As method:
 ```c#
+using System.Collections.Generic;
+
 // Get heights as list of doubles
 IReadOnlyList<double> heights = table["Height"].As<double>();
 ```
 This basic pattern for extracting a column as a list of values of a particular type will be used again and
 again in these examples. It is the key to passing Meta.Numerics.Data's data into Meta.Numerics.Statistics'
 statistical analysis APIs.
-
-Note that the type parameter of the As method need not be the same as the underlying storage type of the column.
-As long as the values can be converted to the target type, it will all work out. You can, for example,
-read an int column as doubles in order to hand it to the Mean API that expects doubles. And you can, for example,
-read a bool? column as bool, as long as you have filtered to a view that doesn't contain any null values.
-
 
 ### How do I analyze a column of data as a sample?
 Here is code that produces summary statistics for height:
@@ -143,7 +139,9 @@ kind of analysis you can do on time series data.
 The type parameter of the As method need not be the same as the underlying storage type of the column.
 As long as the values can be converted to the target type, it will all work out. You can, for example,
 read an int column as doubles in order to hand it to the Mean API that expects doubles. And you can, for example,
-read a bool? column as bool, as long as you have filtered to a view that doesn't contain any null values.
+read a bool? column as bool, as long as you have filtered to a view that doesn't contain any null values. You
+can even read a bool as an int or double (or vice-versa as a long as all values are 0 or 1), which makes
+it easier to work with indicator variables.
 
 ### What else can I do?
 There is so much! Look at the statistics tutorials to see even more kinds of statistical analysis you can do.
