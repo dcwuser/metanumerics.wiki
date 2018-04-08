@@ -21,6 +21,7 @@
       * [[Contingency Tables]]
       * Multiple Regression
       * Logistic Regression
+      * Cluster and Component Analysis
       * Time Series Analysis
       * Fitting to a Distribution
     * Distributions
