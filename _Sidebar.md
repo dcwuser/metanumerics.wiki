@@ -26,7 +26,7 @@
       * Fitting to a Distribution
     * Distributions
       * [[Generate Random Numbers from a Distribution]]
-    * Specialized Mathematical Objects
+    * Special Objects
       * Linear Algebra
         * Vectors and Matrices
         * Linear Systems
@@ -35,6 +35,6 @@
       * Permutations
       * Integer Partitions
       * Uncertain Values
-      * Extended Precision
+    * Extended Precision
   * Project
     * [[Versioning]]
