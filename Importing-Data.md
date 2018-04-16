@@ -102,3 +102,5 @@ table.AddRow(new Dictionary<string,object>(){
     {"Result", false}
 });
 ```
+### What's Next?
+Now that you have one or more tables full of data, lean how to manipulate them by reading [[Manipulating Data]].
