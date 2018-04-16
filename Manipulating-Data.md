@@ -1,21 +1,40 @@
 Once you have data in a FrameTable, Meta.Numerics allows you to filter, transform, re-shape, and otherwise manipulate it. This tutorial explains how.
 
+For the examples in this tutorial, we will work with a data set you can download in CSV format using the following code:
+```c#
+using System;
+using System.IO;
+using System.Net;
+using Meta.Numerics.Data;
+
+FrameTable table;
+Uri url = new Uri("https://raw.githubusercontent.com/dcwuser/metanumerics/master/Examples/Data/example.csv");
+WebRequest request = WebRequest.Create(url);
+using (WebResponse response = request.GetResponse()) {
+    using (StreamReader reader = new StreamReader(response.GetResponseStream())) {
+        table = FrameTable.FromCsv(reader);
+    }
+}
+```
+
 ### How do I select a subset of the columns in my view?
 Use the Select method to specify the columns you want:
 ```c#
-// See the "Importing Data" tutorial for how to create a frame table.
-FrameView selected = table.Select("Height", "Weight", "Result");
+FrameView selected = table.Select("Height", "Weight", "Sex");
 ```
-You can also use the Discard method if you prefer to specify which columns to throw away instead of which to keep.
+You can also use the Discard method if you prefer to specify which columns to throw away instead of which to keep:
+```c#
+FrameView discarded = selected.Discard("Name");
+```
 
 ### How do I add computed columns?
 Suppose you want to do some analysis using BMI as a predictor. BMI is defined as weight divided by height squared.
 This code shows how to add it as a computed column.
 ```c#
-table.AddComputedColumn("Bmi", r => (double) r["Height"] / MoreMath.Sqr((double) r["Weight"]));
+table.AddComputedColumn("Bmi", r => ((double) r["Weight"])/MoreMath.Sqr((double) r["Height"] / 100.0));
 Console.WriteLine($"Bmi of first subject is {table["Bmi"][0]}.");
 ```
-Note that the value of a computed column is re-computed each time it is accessed. So if you later change
+Note that the value of a computed column is re-computed each time it is accessed, so if you later change
 the value Height for some row, the value of Bmi will change, too. 
 
 ### How do I filter out rows with nulls?
@@ -23,16 +42,16 @@ If some of your columns are nullable (either because they contain reference-type
 they contain Nullable&lt;T&gt; types), you can easily create a view that contains only the rows with non-null
 values. To get a view without any null values, use:
 ```c#
-FrameView filtered = table.WhereNotNull();
+FrameView noNulls = table.WhereNotNull();
 ```
 To get a view without the rows in which a particular column has a null value, but in which null values in other
 columns may still be present, just give the same method the name of the column:
 ```c#
-FrameView filtered = table.WhereNotNull("Weight");
+FrameView noNullWeights = table.WhereNotNull("Weight");
 ```
-In fact, the method can take any number of column names, and will eliminate rows with nulls in any of them:
+In fact, the WhereNotNull method can take any number of column names, and will eliminate rows with nulls in any of them:
 ```c#
-FrameView filtered = table.WhereNotNull("Weight", "Height");
+FrameView noNullWeightsOrHeights = table.WhereNotNull("Weight", "Height");
 ```
 Once you have filtered out nulls from a column of type Nullable&lt;T&gt;, you can present it as a
 collection of T to any API that wants one. For example:
@@ -48,23 +67,25 @@ FrameView men = table.Where<string>("Sex", s => s == "M");
 ```
 If your filter criteria depend on the value of more than one column, you can use the row-processing overload:
 ```c#
-FrameView shortMen = table.Where(r => ((string) r["Sex"]) == "M" && ((double) r["Height"] < 175.0));
+FrameView shortMen = table.Where(
+    r => ((string) r["Sex"]) == "M" && ((double) r["Height"] < 175.0)
+);
 ```
 
 ### How do I sort rows?
-Easy! If you want to sort by a column and the type of that column is IComparable (or Nullable of an IComparable
-type), just tell OrderBy the column to sort by:
+Easy! If you want to sort by a particular column, just tell OrderBy the column to sort by:
 ```c#
-Frameview sorted = table.OrderBy("Height");
+Frameview ordered = table.OrderBy("Height");
 ```
+For this to work, the type of the column must be IComparable (or Nullable of an IComparable).
 You can order in reverse by specifying SortOrder.Descending:
 ```c#
-Frameview sorted = table.OrderBy("Height", SortOrder.Descending);
+Frameview reversed = table.OrderBy("Height", SortOrder.Descending);
 ```
 If the column type is not IComparable, or you want to specify a custom comparer, just use the the overload that
 takes a Comparison delegate:
 ```c#
-FrameView sorted = table.OrderBy<double>("Height", (v1, v2) => v1.CompareTo(v2)); 
+FrameView custom = table.OrderBy<double>("Height", (h1, h2) => h1.CompareTo(h2)); 
 ```
 Finally, if you want to make comparisons based on more than one column value, use the row-processing overload.
 Here's an example that puts women before men, then shorter before taller:
@@ -75,8 +96,9 @@ FrameView sorted = table.OrderBy((r1, r2) => {
     return first != 0 ? first : second;
 });
 ```
-Note that, if a column is nullable, and specify some sort of customer comparer, your custom comparer will need
-to handle null values, unless you have already filtered the view to remove the null-valued rows.
+Note that, if a column is nullable, and you specify some sort of customer comparer, your custom comparer will need
+to handle null values, unless you have already filtered the view to remove the null-valued rows. The default
+comparer for IComparable data already handles nulls by putting them first before all other values.
 
 ### Don't all these transformations take up a lot of memory?
 No! Of course, the original FrameTable with R rows and C columns takes up memory of order R * C. But when you
@@ -89,7 +111,7 @@ memory of order R + C.
 You will notice that in a lot of our examples, you had to tell the method invoked the kind of data it will use.
 For example, when you specify a filter for the "Height" column, you must tell it that your filter delegate
 accepts a double. Or when you get the value of the "Height" column from a FrameRow, it comes out as an object
-and you have to cast it to a double. Doesn't the machine know that the "Height" column contains doubles?
+and you have to cast it to a double. Doesn't the computer know that the "Height" column contains doubles?
 It must know, since it tells you that if you ask for table.Columns["Height"].StorageType!
 
 The answer is that Meta.Numerics knows this, but the compiler doesn't know it. Since .NET is statically
@@ -109,17 +131,38 @@ using System.Linq;
 List<string> sexes = table["Sex"].As<string>().Distinct().ToList();
 ```
 
-### How do I compute aggregate quantities for groups?
+### How do I produce group data?
+Use the GroupBy method to collect rows into groups by the value of a column, and produce aggregate quantities
+for the rows in each group. If you just want to produce one aggregate quantity for each group, use the single-output
+overload. Here is some code that gives the count of each sex:
+```c#
+FrameTable counts = table.GroupBy("Sex", v => v.Rows.Count, "Count");
+```
+The delegate you specify will get called once for each group, and each time will be given a FrameView containing just
+the rows belonging to one group.
+
+If you want to produce one that one aggregate quantity, that is only slightly trickier. Instead of writing a delegate
+that returns a single object of a particular type, write a delegate that returns an IReadOnlyDictionary<string, object>
+containing all the aggregate quantities you want to produce. Here is some code that computes the count, mean height,
+and standard deviation of height for each sex:
+```c#
+using System.Collections.Generic;
+using Meta.Numerics.Statistics;
+
+FrameTable summarize = table.GroupBy("Sex", v => { 
+    SummaryStatistics summary = new SummaryStatistics(v["Height"].As<double>());
+    return (new Dictionary<string, object>() {
+        {"Count", summary.Count},
+        {"Mean", summary.Mean},
+        {"StdDev", summary.StandardDeviation}
+    });
+});
+```
+The keys become the column names of the output table. Your dictionary must, of course, contain the same keys for
+each row.
 
 ### What's missing?
 Union and Join are two biggies.
 
 Okay, now you loaded in your data and wrangled into to get the the subset you want, in the form you want.
-How do you actually do statistics on it? Older versions of Meta.Numerics required you to get your data into
-purpose-built data collection types, such as Sample and TimeSeries, in order to invoke our statistical analysis
-function. That had the advantage of making clear which functions were appropriate to 
-
-```c#
-   DataView view;
-   PolynomialRegressionResult regression = Bivariate.PolynomialRegression(view["Weight"].As<double>(), view["Height"].As<double>());
-```
+How do you actually do statistics on it? For some examples of how to do that, see [[Analyzing Data]].
