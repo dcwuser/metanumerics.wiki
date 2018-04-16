@@ -4,11 +4,11 @@
   * Tutorials
     * Functions
       * [[Compute a Special Function]]
-    * [[Numerical Analysis]]
+    * Solvers
       * [[Evaluate An Integral]]
       * [[Find a Maximum or Minimum]]
       * Solve an Equation
-      * [[Integrating Differential Equations]]
+      * [[Integrate Differential Equations]]
     * [[Data Wrangling]]
       * [[Importing data]]
       * [[Manipulating data]]
