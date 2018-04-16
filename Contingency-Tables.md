@@ -75,7 +75,7 @@ the error bars is more complicated, but Meta.Numerics handles it for you.)
 ### How do I obtain estimates of the _conditional_ population probabilities?
 ```c#
 UncertainValue sensitivity = contingency.ProbabilityOfRowConditionalOnColumn("P", true);
-Console.WriteLine($"Change of P result given true condition: {sensitivity}");
+Console.WriteLine($"Chance of P result given true condition: {sensitivity}");
 UncertainValue precision = contingency.ProbabilityOfColumnConditionalOnRow(true, "P");
 Console.WriteLine($"Chance of true condition given P result: {precision}");
 ```
@@ -92,16 +92,16 @@ The canonical way to test for an association between discrete variables is the P
 test, and Meta.Numerics can do that for you:
 ```c#
 TestResult pearson = contingency.PearsonChiSquaredTest();
-Console.WriteLine($"Pearson χ² = {pearson.Statistic} has probability {pearson.Probability}.");
+Console.WriteLine($"Pearson χ² = {pearson.Statistic.Value} has P = {pearson.Probability}.");
 ```
 If some cell entries are small, as is the case with out example data, the assumptions of Pearson's
 test will not be well-fulfilled, and it is better to use Fisher's exact test. For 2X2 tables like this
 one, Meta.Numerics can do that for you too:
 ```c#
 TestResult fisher = contingency.Binary.FisherExactTest();
-Console.WriteLine($"Fisher exact test has probability {fisher.Probability}.");
+Console.WriteLine($"Fisher exact test has P = {fisher.Probability}.");
 ```
-For any half-decent test (or any decent treatment in a clinical trial), there will be a statistically
+For any half-decent classifier (or any decent treatment in a clinical trial), there will be a statistically
 significant association between row and column values, so the P-values will be tiny.
 
 ### How do I get an odds ratio?
