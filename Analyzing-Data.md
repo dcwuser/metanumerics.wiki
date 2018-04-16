@@ -29,8 +29,9 @@ FrameColumn heightsColumn = table.Columns["Height"];
 // Even easier way to get the column named "Height".
 FrameColumn alsoHeightsColumn = table["Height"];
 ```
-You can get column properties such as Count and StorageType from a FrameColumn object. You can also get individual
-column values, but only as objects. To get a column as an IReadOnlyList of a given type, use the As method:
+From the FrameColumn object, you can get column properties such as Count and StorageType.
+You can also get individual column values, but only as objects, which is not how most statistics APIs
+want them. To get column values as an IReadOnlyList of the type you need, use the As method:
 ```c#
 using System.Collections.Generic;
 
@@ -67,7 +68,7 @@ IReadOnlyList<double> maleHeights =
 IReadOnlyList<double> femaleHeights =
     table.Where<string>("Sex", s => s == "F").Columns["Height"].As<double>();
 TestResult test = Univariate.StudentTTest(maleHeights, femaleHeights);
-Console.WriteLine($"t = {test.Statistic}, P = {test.Probability}");
+Console.WriteLine($"{test.Statistic.Name} = {test.Statistic.Value}, P = {test.Probability}");
 ```
 Of course, this is not all you can do with columns of data representing distinct samples.
 Using the two-sample methods of the Univariate class, you can compare their medians using a Mann-Whitney test,
@@ -78,8 +79,8 @@ two samples using ANOVA or Kruskal-Wallis tests.
 Let's see how well we can predict weight as a linear function of height:
 ```c#
 LinearRegressionResult fit =
-    table["Height"].As<double>().LinearRegression(table["Weight"].As<double>());
-Console.WriteLine($"Best fit linear model is weight = ({fit.Slope}) * height + ({fit.Intercept}).");
+    table["Weight"].As<double>().LinearRegression(table["Height"].As<double>());
+Console.WriteLine($"Model weight = ({fit.Slope}) * height + ({fit.Intercept}).");
 Console.WriteLine($"Model explains {fit.RSquared * 100.0}% of variation.");
 ```
 Notice that we have used LinearRegression as an extension method on the output values. This allows the
@@ -104,8 +105,9 @@ Fisher exact tests.
 Here is some code to fit a multi-linear model that uses the computed BMI value and the subject's sex
 to predict the boolean test result:
 ```c#
-table.AddComputedColumn("Bmi", r => ((double) r["Weight"])/MoreMath.Sqr((double) r["Height"] / 100.0));
-
+table.AddComputedColumn("Bmi",
+    r => ((double) r["Weight"]) / MoreMath.Sqr((double) r["Height"] / 100.0)
+ );
 MultiLinearLogisticRegressionResult result = 
     table["Result"].As<bool>().MultiLinearLogisticRegression(
         table["Bmi"].As<double>(),
@@ -118,7 +120,7 @@ foreach (Parameter parameter in result.Parameters) {
 This example illustrates several noteworthy points:
 * We can use AddComputedColumn to create a computed column, and then use that column just like any other
 for statistical analysis.
-* We can also use the overload of the As that takes a conversion function to effectively create a
+* We can also use the overload of the As method that takes a conversion function to effectively create a
 computed column on the fly. We could have used AddComputedColumn instead, but for situations where
 the conversion is just for one specific API call (in the case, converting M or F into an indicator
 variable), using the overload may be easier.
@@ -141,7 +143,8 @@ As long as the values can be converted to the target type, it will all work out.
 read an int column as doubles in order to hand it to the Mean API that expects doubles. And you can, for example,
 read a bool? column as bool, as long as you have filtered to a view that doesn't contain any null values. You
 can even read a bool as an int or double (or vice-versa as a long as all values are 0 or 1), which makes
-it easier to work with indicator variables.
+it easier to work with indicator variables. And of course, if all else fails, you can use the either the
+converting As overload or AddComputedColumn to produce a collection of exactly the type required by your API.
 
 ### What else can I do?
 There is so much! Look at the statistics tutorials to see even more kinds of statistical analysis you can do.
