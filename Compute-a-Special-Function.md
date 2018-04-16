@@ -1,4 +1,4 @@
-The Meta.Numerics.Functions namespace contains classes and methods for computing the values of special functions. Here is some example code computing some special function values:
+The Meta.Numerics.Functions namespace contains classes and methods for computing the values of special functions. Here is some example code that computes some special function values:
 
 ```c#
 using Meta.Numerics;
@@ -30,7 +30,7 @@ analogous to .NET's built-in [System.Math](https://msdn.microsoft.com/en-us/libr
 Many special functions are cataloged at the [Digital Library of Mathematical Functions](http://dlmf.nist.gov/) and at the [Wolfram Functions](http://functions.wolfram.com/) web-site. Meta.Numerics can compute the values of more than 75 special functions.
 
 ### How accurate are the returned values?
-Most returned values are accurate to nearly-full precision. In practice, that means that you can usually trust at least 13 digits of the result. There are few regions of a few functions where the precision is lower; these are called out in the API documentation of those functions.
+Most returned values are accurate to nearly-full precision. In practice, that means that you can usually trust up to about 14 decimal digits of the result. There are few regions of a few functions where the precision is lower; these are called out in the API documentation of those functions.
 
 ### What is a SolutionPair?
 Some of the special functions (e.g. Bessel functions, Coulomb functions, Airy functions) are solutions to second order linear differential equations. The theory of differential equations guarantees that there are two independent solutions to such an equation, and many applications require knowing the values for both of these solutions and their derivatives at a given point. For such functions, Meta.Numerics efficiently computes all four of these values simultaneously and wraps them up in a SolutionPair object.
