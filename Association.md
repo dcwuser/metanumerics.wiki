@@ -14,8 +14,12 @@ they are in separate collections.
 The [Pearson](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) test of linear correlation measures
 how well a line fits the data.
 ```c#
+using System;
+using Meta.Numerics.Statistics;
+
 TestResult pearson = Bivariate.PearsonRTest(x, y);
-Console.WriteLine($"Pearson r = {pearson.Statistic} has probability {pearson.Probability}.");
+Console.WriteLine($"Pearson {pearson.Statistic.Name} = {pearson.Statistic.Value}");
+Console.WriteLine($"{pearson.Type} P = {pearson.Probability}");
 ```
 If a linear association does exist in the underlying population, the Pearson test is very good at finding it (i.e.
 the P-value will drop below a critical threshold for a lower sample size than for other tests of association). If
@@ -23,8 +27,7 @@ an association exists but it is non-linear, the Pearson test will do a less good
 (i.e. give a higher P-value than other tests of association).
 
 The P-value computation for the null hypothesis of no association depends on the assumption that the data are
-normally distributed. If your data are non-normal, you should use a different test of association if you want
-a reliable P-value.
+normally distributed. If your data are non-normal and you want a reliable P-value, you should use a different test of association.
 
 The Pearson test is the fastest test of association, executing in O(N) time and requiring no auxiliary memory.
 
@@ -32,11 +35,9 @@ The Pearson test is the fastest test of association, executing in O(N) time and 
 The [Spearman](https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient) test measures the linear
 correlation of the ranks of the values, rather than the values themselves.
 ```c#
-using System;
-using Meta.Numerics.Statistics;
-
 TestResult spearman = Bivariate.SpearmanRhoTest(x, y);
-Console.WriteLine($"Spearman rho = {spearman.Statistic} has probability {spearman.Probability}.");
+Console.WriteLine($"Spearman {spearman.Statistic.Name} = {spearman.Statistic.Value}");
+Console.WriteLine($"{spearman.Type} P = {spearman.Probability}");
 ```
 Notice that the Spearman (and Kendall) tests do a much better job (i.e. show a much lower P-value) at
 detecting the highly non-linear association in our example data than the Pearson linear test.
@@ -50,7 +51,8 @@ The [Kendall](https://en.wikipedia.org/wiki/Kendall_rank_correlation_coefficient
 in one variable is associated with a same-sign (vs. opposite-sign) change in the other.
 ```c#
 TestResult kendall = Bivariate.KendallTauTest(x, y);
-Console.WriteLine($"Kendall tau = {kendall.Statistic} has probability {kendall.Probability}.");
+Console.WriteLine($"Kendall {kendall.Statistic.Name} = {kendall.Statistic.Value}");
+Console.WriteLine($"{kendall.Type} P = {kendall.Probability}");
 ```
 Notice that the Kendall (and Spearman) tests do a much better job (i.e. show a much lower P-value) at
 detecting the highly non-linear association in our example data than the Pearson linear test.
