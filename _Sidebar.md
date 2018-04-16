@@ -8,7 +8,7 @@
       * [[Evaluate An Integral]]
       * [[Find a Maximum or Minimum]]
       * Solve an Equation
-      * [[Integrate Differential Equations]]
+      * [[Integrate a Differential Equation]]
     * [[Data Wrangling]]
       * [[Importing data]]
       * [[Manipulating data]]
