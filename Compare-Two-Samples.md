@@ -8,8 +8,8 @@ using System.Collections.Generic;
 List<double> a = new List<double>() { 130.0, 140.0, 150.0, 150.0, 160.0, 190.0 };
 List<double> b = new List<double>() { 120.0, 150.0, 180.0, 170.0, 185.0, 175.0, 190.0, 200.0 };
 ```
-If you use the Meta.Numerics.Data framework for data wrangling, you can also use any double-compatible FrameColumn
-of a FrameView,
+If you use the Meta.Numerics.Data framework for data wrangling, you can also use any double-compatible column
+of a FrameView.
 
 ### Student's t-Test
 Student's t-test looks for a shift in the mean between the two samples.
@@ -54,8 +54,8 @@ student.Type = TestType.LeftTailed;
 Console.WriteLine($"{student.Type} P = {student.Probability}");
 ```
 Indulge us in a reminder that, for the P-values to have meaning, you must decide the sidedness you will use
-before analyzing the data. Using the data to find the sign of t, the picking the appropriate sidedness to
-halve your P-value is cheating.
+before analyzing the data. Using the data to find the sign of t, then picking the appropriate sidedness to
+halve your P-value, is cheating.
 
 ### What about more than two samples?
 The generalization of the t-test to more than two samples is the ANOVA.
