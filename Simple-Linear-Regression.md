@@ -8,6 +8,9 @@ List<double> y = new List<double>() {-2.9, 3.4, 0.9, 0.1, 6.8, 5.7};
 Note that the measurements are paired. That is, the y = 0.9 values goes with the x = 1.4 value, even though they
 are in different collections.
 
+If your data is stored in the Meta.Numerics.Data framework, you can pass columns into the APIs illustrated here.
+In fact, any collection that exposes x and y as IReadOnlyList&lt;double^gt; will do.
+
 ### How do I find the best-fit line?
 This is called simple linear regression. Here is the code to do it:
 ```c#
@@ -81,4 +84,4 @@ Console.WriteLine($"Predicted y({x1}) = {y1}.");
 ```
 
 ### Can I do more complicated regressions?
-Yes! On bi-variate data, you can also do polynomial regression, non-linear regression to an arbitrary, parameterized function, and linear logistic regression. If you have multi-variate data, you can do multi-variate linear regression and multi-variate linear logistic regression. If you have error bars on your y-data you can use the UncertainSample class to fit to constants, lines, polynomials, linear combinations of arbitrary functions, and arbitrary, parameterized functions.
+Yes! On bi-variate data, you can also do polynomial regression, non-linear regression to an arbitrary, parameterized function, and linear logistic regression. If you have multi-variate data, you can do multi-variate linear regression and multi-variate linear logistic regression. If you have error bars on your y-data you can use the UncertainSample class to fit to constants, lines, polynomials, linear combinations of arbitrary functions, and arbitrary, parameterized non-liner functions.
