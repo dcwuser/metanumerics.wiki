@@ -164,5 +164,6 @@ each row.
 ### What's missing?
 Union and Join are two biggies.
 
-Okay, now you loaded in your data and wrangled into to get the the subset you want, in the form you want.
-How do you actually do statistics on it? For some examples of how to do that, see [[Analyzing Data]].
+### What's Next
+Okay, now you have loaded in your data and wrangled it into the form you want.
+How do you actually do statistics on it? For some examples of how to do that, read [[Analyzing Data]].
