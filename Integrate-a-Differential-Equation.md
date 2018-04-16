@@ -41,10 +41,16 @@ first order differential equations. Consider the second order wave equation y'' 
 The original second order wave equation is then equivalent to the set of coupled first order equations
 y0' = y1, y1' = - y0. Here's some code that solves it to find sin(500):
 ```c#
+Func<double, IReadOnlyList<double>, IReadOnlyList<double>> rhs1 = (x, u) => {
+    return new double[] { u[1], -u[0] };
+};
 MultiOdeSettings settings1 = new MultiOdeSettings() { EvaluationBudget = 100000 };
-MultiOdeResult result1 = MultiFunctionMath.IntegrateOde(rhs1, 0.0, new double[] { 0.0, 1.0}, 500.0, settings1);
+MultiOdeResult result1 = MultiFunctionMath.IntegrateOde(
+    rhs1, 0.0, new double[] { 0.0, 1.0}, 500.0, settings1
+);
 double s1 = MoreMath.Sqr(result1.Y[0]) + MoreMath.Sqr(result1.Y[1]);
-Console.WriteLine($"y({result1.X}) = {result1.Y[0]}, (y)^2 + (y')^2 = {s1}, {result1.EvaluationCount} evaluations");
+Console.WriteLine($"y({result1.X}) = {result1.Y[0]}, (y)^2 + (y')^2 = {s1}");
+Console.WriteLine($"Required {result1.EvaluationCount} evaluations.");
 ```
 Notice that we have computed sin^2 + cos^2, which should always be 1, as a check on our result.
 
@@ -56,13 +62,13 @@ for conserved quantities using a specialized algorithm that Meta.Numerics implem
 uses our conservative equation API to solve the wave equation problem from the example above:
 ```c#
 Func<double, double, double> rhs2 = (x, y) => -y;
-OdeSettings settings2 = new OdeSettings() {EvaluationBudget = 100000 };
-OdeResult result2 = FunctionMath.IntegrateConservativeOde(rhs2, 0.0, 0.0, 1.0, 500.0, settings2);
+OdeSettings settings2 = new OdeSettings() { EvaluationBudget = 100000 };
+OdeResult result2 = FunctionMath.IntegrateConservativeOde(
+    rhs2, 0.0, 0.0, 1.0, 500.0, settings2
+);
 double s2 = MoreMath.Sqr(result2.Y) + MoreMath.Sqr(result2.YPrime);
-Console.WriteLine($"y({result2.X}) = {result2.Y}, (y)^2 + (y')^2 = {s2}, {result2.EvaluationCount} evaluations");
+Console.WriteLine($"y({result2.X}) = {result2.Y}, (y)^2 + (y')^2 = {s2}");
+Console.WriteLine($"Required {result2.EvaluationCount} evaluations");
 ```
 Notice that this approach requires significantly fewer right-hand-side evaluations and does a better job
 respecting sin^2 + cos^2 = 1.
-
-### What about boundary value problems?
-
