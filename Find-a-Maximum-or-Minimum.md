@@ -13,10 +13,11 @@ Console.WriteLine($"Required {min.EvaluationCount} evaluations.");
 To find the minimum instead of the maximum use FunctionMath.FindMinimum.
 
 ### Why is the location not accurate to full precision?
-The location should returned should be very close to pi/2 = 1.5707963267948966, but likely still off
-in the last 8 or so digits. Isn't Meta.Numerics supposed to achieve nearly full (16-digit) precision?
+The location should returned in the example above should be very close to pi/2 = 1.5707963267948966,
+but will likely still off in the last 8 or so digits.
+Isn't Meta.Numerics supposed to achieve nearly full (~16-digit) precision?
 
-It is, but for minimum-finding it runs up against a fundamental limitation of floating-point. A typical minimum
+It is, but for minimum-finding we run up against a fundamental limitation of floating-point. A typical minimum
 is approximately quadratic, so near the minimum &delta;y ~ (&delta;x)^2. To detect that we have moved off
 the minimum, we need &delta;y ~ &epsilon;, where &epsilon; is the floating point precision (about 1.0E-16).
 But that implies &delta;x ~ &radic;&epsilon; (about 1.0E-8). So, for typical minima, no algorithm using
