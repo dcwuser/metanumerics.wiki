@@ -18,7 +18,8 @@ using System;
 using Meta.Numerics.Statistics;
 
 TestResult student = Univariate.StudentTTest(a, b);
-Console.WriteLine($"t = {student.Statistic}, P = {student.Probability}");
+Console.WriteLine($"{student.Statistic.Name} = {student.Statistic.Value}");
+Console.WriteLine($"{student.Type} P = {student.Probability}");
 ```
 The P-value is the chance that the observed means differ by as much as they do if the two samples actually are drawn from the same population, so a low P-value indicates a statistically significant difference.
 
@@ -26,26 +27,40 @@ The P-value is the chance that the observed means differ by as much as they do i
 The Mann-Whitney test looks for a shift in median between the two samples.
 ```c#
 TestResult mannWhitney = Univariate.MannWhitneyTest(a, b);
-Console.WriteLine($"U = {mannWhitney.Statistic}, P = {mannWhitney.Probability}");
+Console.WriteLine($"{mannWhitney.Statistic.Name} = {mannWhitney.Statistic.Value}");
+Console.WriteLine($"{mannWhitney.Type} P = {mannWhitney.Probability}");
 ```
 The P-value is the chance that the observed medians differ by as much as they do if the samples actually are drawn from the same population.
+
+Unlike Student's t-test, the Mann-Whitney test does not depend on the assumption that the distribution of sample means is normal.
 
 ### Komgororov-Smirnov Test
 The Kolmogorov-Smirnov (KS) test looks for any change in the shape of the distribution of values between the two samples.
 ```c#
 TestResult kolmogorov = Univariate.KolmogorovSmirnovTest(a, b);
-Console.WriteLine($"D = {kolmogorov.Statistic}, P = {kolmogorov.Probability}");
+Console.WriteLine($"{kolmogorov.Statistic.Name} = {kolmogorov.Statistic.Value}");
+Console.WriteLine($"{kolmogorov.Type} P = {kolmogorov.Probability}");
 ```
 The P-value is the chance that the D-statistic measuring the difference between the two distributions has a value as large as it does, if the samples are actually drawn from the same population.
 
 ### What about test sided-ness?
+The TestResult object from a statistical test method is returned with its Type property set to the most commonly
+desireded sidedness for that particular test. But nothing prevents you from changing this to the sidedness you want.
+For example, if you are interested in testing not just whether a and b have different means, but specifically whether
+a has a lower mean than b, you can use the following code to change the sidedness of the t-test to LeftTailed before
+computing the P-value:
+```c#
+student.Type = TestType.LeftTailed;
+Console.WriteLine($"{student.Type} P = {student.Probability}");
+```
+Indulge us in a reminder that, for the P-values to have meaning, you must decide the sidedness you will use
+before analyzing the data. Using the data to find the sign of t, the picking the appropriate sidedness to
+halve your P-value is cheating.
 
 ### What about more than two samples?
 The generalization of the t-test to more than two samples is the ANOVA.
 Meta-Numerics supports both one-way and two-way ANOVAs.
 The generalization of the Mann-Whitney test to more than two samples is the Kruskal-Wallis test. Meta.Numerics can do that, too.
-
-### Warn me again about statistical significance.
 
 ### Are Null Distributions Exact?
 Yes, when it matters. Meta.Numerics has machinery to calculate exact distributions of the Mann-Whitney and Kolmogorov-Smirnov statistics under the null hypothesis, for any sample size. Unfortunately, the time and memory required to calculate those distributions increases rapidly with sample size. Fortunately, asymptotic approximations that can be quickly computed are available for large sample sizes. For small sample sizes, we use the exact machinery. For large sample sizes, we use the asymptotic approximations. We pick the crossover point so that P-values anywhere near conventional critical values will off by less than 10^{-4}.
