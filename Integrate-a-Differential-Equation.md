@@ -1,13 +1,15 @@
-### How do I integrate a simple differential equation?
+### How do I integrate an ordinary differential equation?
 Here is code to numerically integrate the differential equation y' = - x y:
 ```c#
 using System;
 using Meta.Numerics;
+using Meta.Numerics.Analysis;
 
 Func<double, double, double> rhs = (x, y) => - x * y;
 OdeResult sln = FunctionMath.IntegrateOde(rhs, 0.0, 1.0, 2.0);
-Console.WriteLine($"numeric y({sln.X}) = {sln.Y} required {sln.EvaluationCount} evaluations.");
-Console.WriteLine($"analytic y({sln.X}) = {Math.Exp(-MoreMath.Sqr(sln.X) / 2.0)}");
+Console.WriteLine($"Numeric solution y({sln.X}) = {sln.Y}.");
+Console.WriteLine($"Required {sln.EvaluationCount} evaluations.");
+Console.WriteLine($"Analytic solution y({sln.X}) = {Math.Exp(-MoreMath.Sqr(sln.X) / 2.0)}");
 ```
 It's easy to derive an analytic solution to this equation, so we show the analytic result for comparison.
 
