@@ -5,8 +5,8 @@ For simplicity, here are couple List<double> you can use as samples for the foll
 ```c#
 using System.Collections.Generic;
 
-List<double> a = new List<double>() { 140.0, 150.0, 150.0, 160.0, 190.0 };
-List<double> b = new List<double>() { 90.0, 150.0, 180.0, 170.0, 190.0, 200.0 };
+List<double> a = new List<double>() { 130.0, 140.0, 150.0, 150.0, 160.0, 190.0 };
+List<double> b = new List<double>() { 120.0, 150.0, 180.0, 170.0, 185.0, 175.0, 190.0, 200.0 };
 ```
 If you use the Meta.Numerics.Data framework for data wrangling, you can also use any double-compatible FrameColumn
 of a FrameView,
