@@ -1,17 +1,16 @@
 Suppose you have a bunch of numbers (heights, failure times, whatever) that you believe are distributed according
-to a univariate probability distribution, but you don't know the parameters of that distribution. How do you go about
+to a probability distribution, but you don't know the parameters of that distribution. How do you go about
 finding those parameters?
 
-Here's one thing _not_ to do (and that I and a lot of other non-statistician scientists have done in the past
-without knowing better):
+Here's one thing _not_ to do (and that I, as a non-statistician scientist, did in the past without knowing better):
 bin the values into a histogram, estimate the error bar on each bin count as sqrt(n), use the parameterized PDF at
 each bin mid-point to as a model prediction for the bin count, and do a least-squares fit to find the parameters
 that best fit the bin counts. Given enough data, this procedure will converge to the correct parameter values,
-but it is onerous, dependent on bin choices, and mis-weights the low-count bins.
+but it is onerous, inefficient, dependent on binning choices, and mis-weights low-count bins.
 
-The right  thing to do is use [maximum likelihood estimation](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation) to find the fit parameters directly from the sample, without binning. Meta.Numerics can do this for you.
+The right thing to do is use [maximum likelihood estimation](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation) to find the fit parameters directly from the sample data, without binning. Meta.Numerics can do this for you.
 
-Let's generate some Weibull-distributed data to work on:
+Let's generate some synthetic Weibull-distributed data to work with:
 ```c#
 using System;
 using System.Collections.Generic;
@@ -39,7 +38,7 @@ Console.WriteLine($"Best fit sigma: {lognormal.Sigma}");
 Console.WriteLine($"Probability of fit: {lognormal.GoodnessOfFit.Probability}");
 ```
 Notice that the Weibull fit parameters agree, within uncertainties, with the Weibull parameters which were used to generate the data. Notice also that, even though the Weibull and lognormal distribution shapes are similar, our
-goodness-of-fit tests indicates that the Weibull fits much better.
+goodness-of-fit tests indicate that the Weibull fits much better.
 
 ### For which distributions to dedicated methods exist?
 Here is the list as of the writing of this tutorial: Bernoulli, Beta, exponential, Gamma, Gumbel, lognormal, normal, Rayleigh, Wald (aka inverse normal), Weibull. 
