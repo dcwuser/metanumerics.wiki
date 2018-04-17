@@ -23,7 +23,7 @@
       * Logistic Regression
       * Cluster and Component Analysis
       * Time Series Analysis
-      * Fitting to a Distribution
+      * [[Fit a Sample to a Distribution]]
     * Distributions
       * [[Generate Random Numbers from a Distribution]]
     * Special Objects
