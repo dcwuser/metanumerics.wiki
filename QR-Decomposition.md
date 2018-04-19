@@ -1,7 +1,7 @@
 [QR Decomposition](https://en.wikipedia.org/wiki/QR_decomposition) is a useful tool for solving linear systems.
 Given the matrix A, it writes A = Q * R, where Q is orthogonal (Q<sup>-1</sup> = Q<sup>T</sup>) and R is upper-right-triangular.
 
-With a QR decomposition, it's easy to solve Ax = b: just write it as R x = Q<sup>T</sup> b, find Q<sup>T</sup> b by multiplication, and solve for x by back-substitution. QR decomposition is a little slower than LU decomposition, but is usually a little more stable. It's my go-to all-round technique for solving linear systems.
+With a QR decomposition, it's easy to solve Ax = b: just write it as R x = Q<sup>T</sup> b, find Q<sup>T</sup> b by multiplication, and solve for x by back-substitution. QR decomposition is a little slower than [[LU decomposition]], but is often a little more stable. It's my go-to all-round technique for solving linear systems.
 
 Here's code to create a sample matrix A that we will use in the following examples:
 ```c#
@@ -20,7 +20,10 @@ Easy:
 ```c#
 SquareQRDecomposition qrd = A.QRDecomposition();
 ```
-You can also QR decompose a non-square matrix.
+QR Decomposition is an O(N<sup>3</sup>) operation, so if your want to solve large systems, you should investigate
+how your performance scales with problem size.
+
+Note that you can also QR decompose a non-square matrix.
 
 ### How do I get a solution to Ax = b?
 Also easy:
