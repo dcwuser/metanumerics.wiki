@@ -16,8 +16,8 @@
     * Statistics
       * [[Compare Two Samples]]
       * [[Simple Linear Regression]]
-      * ANOVA
       * [[Association]]
+      * ANOVA
       * [[Contingency Tables]]
       * Multiple Regression
       * Logistic Regression
@@ -28,12 +28,14 @@
       * [[Generate Random Numbers from a Distribution]]
     * Special Objects
       * Linear Algebra
-        * Vectors and Matrices
-        * Linear Systems
+        * [[Vectors and Matrices]]
+        * [[QR Decomposition]]
+        * [[LU Decomposition]]
+        * Singular Value Decomposition
         * Eigenvalues
       * Polynomials
       * Permutations
-      * Integer Partitions
+      * Partitions
       * Uncertain Values
     * Extended Precision
   * Project
