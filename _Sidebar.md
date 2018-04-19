@@ -1,6 +1,9 @@
 [[Home]]
-  * What's New
-    * [[What's new in 4.0]]
+  * Project
+    * What's New
+      * [[What's new in 4.0]]
+    * [[Installation]]
+    * [[Versioning]]
   * Tutorials
     * Functions
       * [[Compute a Special Function]]
@@ -38,5 +41,3 @@
       * Partitions
       * Uncertain Values
     * Extended Precision
-  * Project
-    * [[Versioning]]
