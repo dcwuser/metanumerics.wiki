@@ -19,10 +19,33 @@ Easy:
 ```c#
 LUDecomposition lud = A.LUDecomposition();
 ```
+Here's some code to prove that our decomposition actually does its job:
+```
+PrintMatrix("LU", lud.LMatrix() * lud.UMatrix());
+PrintMatrix("PA", lud.PMatrix() * A);
+```
+Notice that our LU isn't actually a decomposition of A, but rather the decomposition of a row-wise permutation of A.
+This slight complication is a necessary consequence of the [partial pivoting](https://en.wikipedia.org/wiki/Pivot_element) that is used to make LU decomposition stable. Since permutations are trivially invert-able, this complication makes our LU decomposition slightly less pretty, but no less useful or performant.  
 
 ### How do I solve Ax = b?
 Also easy:
 ```c#
+ColumnVector b = new ColumnVector(2, 8, -4);
 ColumnVector x = lud.Solve(b);
 PrintMatrix("x", x);
 ```
+Here's some code to prove that the solution actually works:
+```c#
+PrintMatrix("Ax", A * x);
+```
+
+### Can I get det A and A<sup>-1</sup>?
+Yes. Here is some code to print the determinant and show that A-inverse does what's it's supposed to:
+```c#
+Console.WriteLine($"det(a) = {lud.Determinant()}");
+PrintMatrix("AI A", lud.Inverse() * A);
+```
+Indulge us in a reminder that it's both faster and more accurate to solve Ax=b by using the Solve() method than by calling Inverse() to get AI and then multiplying AI * b.
+
+### What other decompositions are possible?
+Meta.Numerics can also do [[QR Decomposition]] and [[Singular Value Decomposition]]. It can also do eigenvalue decompositions, but those are not useful for solving linear systems.
