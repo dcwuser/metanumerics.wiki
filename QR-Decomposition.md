@@ -13,7 +13,7 @@ SquareMatrix A = new SquareMatrix(new double[,] {
     { 0, 2, -10 }
 });
 ```
-we will also use the PrintMatrix method defined earlier.
+we will also use the [[PrintMatrix|vectors-and-matrices#how-do-i-print-a-matrix]] method defined earlier.
 
 ### How Do I QR Decompose a Matrix?
 Easy:
