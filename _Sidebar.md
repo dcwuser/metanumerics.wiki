@@ -35,7 +35,7 @@
         * [[QR Decomposition]]
         * [[LU Decomposition]]
         * [[Singular Value Decomposition]]
-        * Eigenvalues
+        * [[Eigenvalues and Eigenvectors]]
       * Polynomials
       * Permutations
       * Partitions
