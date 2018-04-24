@@ -34,7 +34,7 @@
         * [[Vectors and Matrices]]
         * [[QR Decomposition]]
         * [[LU Decomposition]]
-        * Singular Value Decomposition
+        * [[Singular Value Decomposition]]
         * Eigenvalues
       * Polynomials
       * Permutations
