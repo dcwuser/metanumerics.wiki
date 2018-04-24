@@ -1,20 +1,25 @@
-Meta.Numerics.Data allows data to be imported from comma-separated-value (CSV) format, JSON format, or programatically
+Meta.Numerics.Data allows can import comma-separated-value (CSV) format, JSON format, or programatically
 via direct manipulation of table objects. This tutorial explains how.
 
 ### How do I read in data from a CSV file?
-Use FrameTable's static FromCsv method:
+First, let's make some CSV to import. Save the following text as the file test.csv in your program's working directory:
+```
+Id, Name, Sex, Birthdate, Height, Weight, Result
+1, John, M, 1970-01-02, 190.0, 75.0, True
+2, Mary, F, 1980-02-03, 155.0, 40.0, True
+3, Luke, M, 1990-03-04, 180.0, 60.0, False
+```
+(Or, if you prefer, enter in into a spreadsheet and use the spreadsheet's save-as-CSV functionality.) 
+Now use FrameTable's static FromCsv method to import the data:
 ```c#
 using System.IO;
 using Meta.Numerics.Data;
 
-// Using any spreadsheet application or text editor, create a file
-// named test.csv in the working directory with the following content:
-// Id, Name, Sex, Birthdate, Height, Weight, Result
-// 1, John, M, 1970-01-02, 190.0, 75.0, True
-// 2, Mary, F, 1980-02-03, 155.0, 40.0, True
-// 3, Luke, M, 1990-03-04, 180.0, 60.0, False
-TextReader reader = File.OpenText("test.csv");
-FrameTable table = FrameTable.FromCsv(reader);
+FrameTable table;
+using (TextReader reader = File.OpenText("test.csv")) {
+    table = FrameTable.FromCsv(reader);
+}
+
 Console.WriteLine($"Imported CSV file with {table.Rows.Count} rows.");
 Console.WriteLine("The names and types of the columns are:");
 foreach (FrameColumn column in table.Columns) {
@@ -34,8 +39,11 @@ using Meta.Numerics.Data;
 
 WebRequest request = WebRequest.Create("https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv");
 WebResponse response = request.GetResponse();
-TextReader reader = new StreamReader(response.GetResponseStream());
-FrameTable table = FrameTable.FromCsv(reader);
+
+FrameTable table;
+using (TextReader reader = new StreamReader(response.GetResponseStream())) {
+    table = FrameTable.FromCsv(reader);
+}
 ```
 Note that this CSV is significantly larger and more complicated than in our previous example, and successfully
 parsing it indicates that Meta.Numerics can successfully deal with escaped commas, missing values, and other
@@ -66,14 +74,22 @@ nor did we want Meta.Numerics to depend on any particular JSON parsing package
 (that causes endless versioning issues).
 
 ### What about nulls?
-Edit your CSV to leave one (or more) of the cells empty. When Meta.Numerics reads it, the type of that
-column will become Nullable&lt;T&gt; instead of T and the value of that cell will be null. So Meta.Numerics.Data
-handles nulls gracefully for all types of data and integrates seamlessly with the .NET Framework's
+Let's edit our example CSV file to leave one (or more) of the cells empty:
+```
+Id, Name, Sex, Birthdate, Height, Weight, Result
+1, John, M, 1970-01-02, 190.0, 75.0, True
+2, Mary, F, 1980-02-03, 155.0,     , True
+3,     , M, 1990-03-04, 180.0, 60.0, False
+```
+When Meta.Numerics imports the modified file, columns with structure types and missing values will
+be  Nullable&lt;T&gt; instead of T, and the values of the missing cells will be null. (Columns with
+reference types like string didn't need to change their column types to support null values.)
+So Meta.Numerics.Data handles nulls gracefully for all types of data and integrates seamlessly with the .NET Framework's
 Nullable system.
 
 ### How do I construct a data table programmatically?
 Use the AddColumn and AddRow methods to define a schema and add rows. Here is a programmatic reconstruction
-of our first example (with a null entries added for illustration):
+of our example data set (with missing values):
 ```c#
 using Meta.Numerics.Data;
 
@@ -83,7 +99,7 @@ table.AddColumn<int>("Id");
 table.AddColumn<string>("Name");
 table.AddColumn<string>("Sex");
 table.AddColumn<DateTime>("Birthdate");
-table.AddColumn<double?>("Weight");
+table.AddColumn<double>("Weight");
 table.AddColumn<double?>("Height");
 table.AddColumn<bool>("Result");
             
@@ -91,13 +107,13 @@ table.AddColumn<bool>("Result");
 table.AddRow(1, "John", "M", DateTime.Parse("1970-01-02"), 190.0, 75.0, true);
 table.AddRow(2, "Mary", "F", DateTime.Parse("1980-02-03"), 155.0, null, true);
 
-// Add a row using a dictionary. This is verbose, but very clear.
+// Add a row using a dictionary. This is more verbose, but very clear.
 table.AddRow(new Dictionary<string,object>(){
     {"Id", 3},
-    {"Name", "Luke"},
+    {"Name", null},
     {"Sex", "M"},
     {"Birthdate", DateTime.Parse("1990-03-04")},
-    {"Height", null},
+    {"Height", 180.0},
     {"Weight", 60.0},
     {"Result", false}
 });
