@@ -50,7 +50,7 @@ public static void PrintMatrix(string name, AnyRectangularMatrix M) {
 }
 ```
 We will use this method extensively in our examples.
-Notice that our method accepts the abstract AnyRectangularMatrix type, so that it can be print any real-valued matrix or vector type. This is a good principal to use in your own code: have your methods accept the most general type they can do to their job.
+Notice that our method accepts the abstract AnyRectangularMatrix type, so that it can print any real-valued matrix or vector type. This is a good principal to use in your own code: have your methods accept the most general type they can do to their job.
 
 ### Can you do vector and matrix arithmetic?
 Absolutely! Here are some sums and products involving vectors and matrices:
