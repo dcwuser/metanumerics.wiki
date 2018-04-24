@@ -1,15 +1,14 @@
-Meta.Numerics.Data allows can import comma-separated-value (CSV) format, JSON format, or programatically
-via direct manipulation of table objects. This tutorial explains how.
+Meta.Numerics.Data allows you to import data from comma-separated-value (CSV) format, JSON dictionary format, or programmatically via direct manipulation of table objects. This tutorial explains how.
 
 ### How do I read in data from a CSV file?
-First, let's make some CSV to import. Save the following text as the file test.csv in your program's working directory:
+First, let's make a CSV file to import. Copy and paste the following text into a file named test.csv in your program's working directory:
 ```
 Id, Name, Sex, Birthdate, Height, Weight, Result
 1, John, M, 1970-01-02, 190.0, 75.0, True
 2, Mary, F, 1980-02-03, 155.0, 40.0, True
 3, Luke, M, 1990-03-04, 180.0, 60.0, False
 ```
-(Or, if you prefer, enter in into a spreadsheet and use the spreadsheet's save-as-CSV functionality.) 
+(If you prefer, you can enter the data into a spreadsheet and use the spreadsheet's save-as-CSV functionality.) 
 Now use FrameTable's static FromCsv method to import the data:
 ```c#
 using System.IO;
@@ -27,7 +26,7 @@ foreach (FrameColumn column in table.Columns) {
 }
 ```
 Notice that the name of each column was read from the first row and the type of each column
-was inferred from the format of its text.
+was inferred from the text.
 
 ### What if my CSV is at a web endpoint?
 That's only a little bit more complicated. Here is some code that fetches the well-known Titanic data set
@@ -81,11 +80,10 @@ Id, Name, Sex, Birthdate, Height, Weight, Result
 2, Mary, F, 1980-02-03, 155.0,     , True
 3,     , M, 1990-03-04, 180.0, 60.0, False
 ```
-When Meta.Numerics imports the modified file, columns with structure types and missing values will
-be  Nullable&lt;T&gt; instead of T, and the values of the missing cells will be null. (Columns with
-reference types like string didn't need to change their column types to support null values.)
-So Meta.Numerics.Data handles nulls gracefully for all types of data and integrates seamlessly with the .NET Framework's
-Nullable system.
+When Meta.Numerics imports the modified file, the values in the missing cells will be null.
+Columns with structure types and missing values will be  Nullable&lt;T&gt; instead of T.
+(Columns with reference types like string dont't need to change their column types to support null values.)
+So Meta.Numerics.Data handles nulls gracefully for all types of data in a way that integrates seamlessly with the .NET Framework's Nullable system.
 
 ### How do I construct a data table programmatically?
 Use the AddColumn and AddRow methods to define a schema and add rows. Here is a programmatic reconstruction
