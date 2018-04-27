@@ -36,7 +36,7 @@ Console.WriteLine($"Least eigenvalue {ed.Eigenpairs[0].Eigenvalue}");
 ```
 
 ### Can I get the diagonalizing transform?
-One way to think of an eigen-decomposition is that it finding an orthogonal matrix V such that V^T H V = D, or H = V D V^T, where D is a diagonal matrix. You can get V and D from a RealEigendecomposition as the properties TransformMatrix and DiagonalizedMatrix. Here's some code that proves that V is orthogonal and fulfills the eigen-decomposition equation:
+One way to think of an eigen-decomposition is that it finding an orthogonal matrix V such that V<sup>T</sup> H V = D, or equivalently H = V D V<sup>T</sup>, where D is a diagonal matrix. You can get V and D from a RealEigendecomposition as the properties TransformMatrix and DiagonalizedMatrix. Here's some code that proves that V is orthogonal and fulfills the eigen-decomposition equation:
 ```c#
 SquareMatrix V = ed.TransformMatrix;
 PrintMatrix ("V^T V", V.Transpose * V);
