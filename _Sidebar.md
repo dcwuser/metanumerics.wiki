@@ -28,6 +28,7 @@
       * Time Series Analysis
       * [[Fit a Sample to a Distribution]]
     * Distributions
+      * [[Probability Functions]]
       * [[Generate Random Numbers from a Distribution]]
     * Special Objects
       * Linear Algebra
