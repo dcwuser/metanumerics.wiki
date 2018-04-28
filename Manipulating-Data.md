@@ -118,10 +118,15 @@ The answer is that Meta.Numerics knows this, but the compiler doesn't know it. S
 typed, the compiler needs to know types at compile-type. For homogeneous collections of a type know at
 compile-time, .NET can deal with this using generics -- the compiler know that every element extracted from
 a List&lt;double&gt; is a double. But FrameTables are heterogenous collections (every column can have a different
-type) of types not necessarily known at compile-time (the columns might be formed by reading from a CSV which
-wasn't even written when the code compiled). So, at the point at which data is pulled out of a frame, you will
-need to specify its type using either a type parameter or a cast. After that, you will get all the goodness that
-comes from the compiler knowing that type in your code, but you have to take that first step.
+type) of types, and those type are not necessarily even known at compile-time (the columns might be formed
+by reading from a CSV which wasn't even written when the code compiled). So, at the point at which data is pulled
+out of a frame, you will need to specify its type using either a type parameter or a cast.
+After that, you will get all the goodness that comes from the compiler knowing that type in your code, but you
+have to take that first step.
+
+As you will see later when he hand columns of data to analysis APIs, you can do this type specification column-wise
+rather than cell-wise, and being able to do so actually has some advantages, like being able to use a column of bool?
+as bool, or even int or string.
 
 ### How do I find distinct values?
 We didn't need to add our own method for this because .NET already provides one:
@@ -141,7 +146,7 @@ FrameTable counts = table.GroupBy("Sex", v => v.Rows.Count, "Count");
 The delegate you specify will get called once for each group, and each time will be given a FrameView containing just
 the rows belonging to one group.
 
-If you want to produce one that one aggregate quantity, that is only slightly trickier. Instead of writing a delegate
+If you want to produce more than one aggregate quantity, that is only slightly trickier. Instead of writing a delegate
 that returns a single object of a particular type, write a delegate that returns an IReadOnlyDictionary<string, object>
 containing all the aggregate quantities you want to produce. Here is some code that computes the count, mean height,
 and standard deviation of height for each sex:
