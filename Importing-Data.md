@@ -11,17 +11,18 @@ Id, Name, Sex, Birthdate, Height, Weight, Result
 (If you prefer, you can enter the data into a spreadsheet and use the spreadsheet's save-as-CSV functionality.) 
 Now use FrameTable's static FromCsv method to import the data:
 ```c#
+using System;
 using System.IO;
 using Meta.Numerics.Data;
 
-FrameTable table;
+FrameTable data;
 using (TextReader reader = File.OpenText("test.csv")) {
-    table = FrameTable.FromCsv(reader);
+    data = FrameTable.FromCsv(reader);
 }
 
-Console.WriteLine($"Imported CSV file with {table.Rows.Count} rows.");
+Console.WriteLine($"Imported CSV file with {data.Rows.Count} rows.");
 Console.WriteLine("The names and types of the columns are:");
-foreach (FrameColumn column in table.Columns) {
+foreach (FrameColumn column in data.Columns) {
     Console.WriteLine($"  {column.Name} of type {column.StorageType}");
 }
 ```
@@ -32,16 +33,15 @@ was inferred from the text.
 That's only a little bit more complicated. Here is some code that fetches the well-known Titanic data set
 into a frame table.
 ```c#
-using System.IO;
 using System.Net;
-using Meta.Numerics.Data;
 
-WebRequest request = WebRequest.Create("https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv");
-WebResponse response = request.GetResponse();
-
-FrameTable table;
-using (TextReader reader = new StreamReader(response.GetResponseStream())) {
-    table = FrameTable.FromCsv(reader);
+FrameTable titanic;
+Uri url = new Uri("https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv");
+WebRequest request = WebRequest.Create(url);
+using (WebResponse response = request.GetResponse()) {
+    using (StreamReader reader = new StreamReader(response.GetResponseStream())) {
+        titanic = FrameTable.FromCsv(reader);
+    }
 }
 ```
 Note that this CSV is significantly larger and more complicated than in our previous example, and successfully
@@ -57,9 +57,7 @@ is an example that gets some JSON data from the web, deserializes it using the p
 and creates a frame table from the output, all in just a few lines of code.
 ```c#
 using System.Collections.Generic;
-using System.Net;
 using Newtonsoft.Json;
-using Meta.Numerics.Data;
 
 WebClient client = new WebClient();
 string input = client.DownloadString("https://jsonplaceholder.typicode.com/posts");
@@ -89,16 +87,14 @@ So Meta.Numerics.Data handles nulls gracefully for all types of data in a way th
 Use the AddColumn and AddRow methods to define a schema and add rows. Here is a programmatic reconstruction
 of our example data set (with missing values):
 ```c#
-using Meta.Numerics.Data;
-
 // Define the schema.
 FrameTable table = new FrameTable();
 table.AddColumn<int>("Id");
 table.AddColumn<string>("Name");
 table.AddColumn<string>("Sex");
 table.AddColumn<DateTime>("Birthdate");
-table.AddColumn<double>("Weight");
-table.AddColumn<double?>("Height");
+table.AddColumn<double>("Height");
+table.AddColumn<double?>("Weight");
 table.AddColumn<bool>("Result");
             
 // Add rows using as arrays of objects.
