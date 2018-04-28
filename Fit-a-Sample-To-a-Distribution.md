@@ -6,20 +6,20 @@ Here's one thing _not_ to do (and that I, as a non-statistician scientist, did i
 bin the values into a histogram, estimate the error bar on each bin count as sqrt(n), use the parameterized PDF at
 each bin mid-point to as a model prediction for the bin count, and do a least-squares fit to find the parameters
 that best fit the bin counts. Given enough data, this procedure will converge to the correct parameter values,
-but it is onerous, inefficient, dependent on binning choices, and mis-weights low-count bins.
+but it is onerous, inefficient, dependent on binning choices, and mis-weights some bins.
 
 The right thing to do is use [maximum likelihood estimation](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation) to find the fit parameters directly from the sample data, without binning. Meta.Numerics can do this for you.
 
 Let's generate some synthetic Weibull-distributed data to work with:
 ```c#
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using Meta.Numerics.Distributions;
 
 Random rng = new Random(7);
 WeibullDistribution distribution = new WeibullDistribution(3.0, 1.5);
-List<double> sample = new List<double>();
-for (int i = 0; i < 500; i++) sample.Add(distribution.GetRandomValue(rng));
+List<double> sample = distribution.GetRandomValues(rng, 500).ToList();
 ```
 
 ### How do I find the parameters that fit my distribution?
