@@ -7,6 +7,7 @@
   * Tutorials
     * Functions
       * [[Compute a Special Function]]
+      * Bessel Functions
     * Solvers
       * [[Evaluate An Integral]]
       * [[Find a Maximum or Minimum]]
@@ -17,6 +18,7 @@
       * [[Manipulating data]]
       * [[Analyzing data]]
     * Statistics
+      * Analyze a Sample
       * [[Compare Two Samples]]
       * [[Simple Linear Regression]]
       * [[Association]]
@@ -29,6 +31,7 @@
       * [[Fit a Sample to a Distribution]]
     * Distributions
       * [[Probability Functions]]
+      * Moments
       * [[Generate Random Numbers from a Distribution]]
     * Special Objects
       * Linear Algebra
