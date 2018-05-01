@@ -59,11 +59,13 @@ and creates a frame table from the output, all in just a few lines of code.
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
+Uri jsonUrl = new Uri("https://raw.githubusercontent.com/dcwuser/metanumerics/master/Examples/Data/example.json");
 WebClient client = new WebClient();
-string input = client.DownloadString("https://jsonplaceholder.typicode.com/posts");
+string input = client.DownloadString(jsonUrl);
 List<Dictionary<string,object>> output = JsonConvert.DeserializeObject<List<Dictionary<string,object>>>(input);
-FrameTable table = FrameTable.FromDictionaries(output);
+FrameTable jsonExample = FrameTable.FromDictionaries(output);
 ```
+This also illustrates that you can use WebClient instead of WebRequest to get data from a web endpoint.
 
 ### Why do I have to go get a JSON parser?
 We didn't want to write our own JSON parser (others have done that job better than we could),
@@ -78,14 +80,15 @@ Id, Name, Sex, Birthdate, Height, Weight, Result
 2, Mary, F, 1980-02-03, 155.0,     , True
 3,     , M, 1990-03-04, 180.0, 60.0, False
 ```
+Now re-run the same code we wrote above to import test.csv.
 When Meta.Numerics imports the modified file, the values in the missing cells will be null.
-Columns with structure types and missing values will be  Nullable&lt;T&gt; instead of T.
+Columns with structure types like double and missing values will be Nullable&lt;T&gt; instead of T.
 (Columns with reference types like string dont't need to change their column types to support null values.)
 So Meta.Numerics.Data handles nulls gracefully for all types of data in a way that integrates seamlessly with the .NET Framework's Nullable system.
 
 ### How do I construct a data table programmatically?
 Use the AddColumn and AddRow methods to define a schema and add rows. Here is a programmatic reconstruction
-of our example data set (with missing values):
+of our test data set (with missing values):
 ```c#
 // Define the schema.
 FrameTable table = new FrameTable();
@@ -113,4 +116,4 @@ table.AddRow(new Dictionary<string,object>(){
 });
 ```
 ### What's Next?
-Now that you have one or more tables full of data, lean how to manipulate them by reading [[Manipulating Data]].
+Now that you have some frame-tables full of data, learn how to manipulate them by reading [[Manipulating Data]].
