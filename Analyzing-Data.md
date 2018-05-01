@@ -2,7 +2,7 @@ Once you have imported data and organized it into FrameViews you want to analyze
 you can easily extract individual columns as IReadOnlyLists that can be handed to
 the column-oriented statistical analysis methods in the Meta.Numerics.Statistics namespace.
 
-For these examples, we will use a FrameTable created from data available on the internet:
+For these examples, we will use a data frame created from data available on the internet:
 ```c#
 using System;
 using System.IO;
@@ -17,17 +17,19 @@ using (WebResponse response = request.GetResponse()) {
         table = FrameTable.FromCsv(reader);
     }
 }
+FrameView view = table.WhereNotNull();
 ```
+Notice that we have used the WhereNotNull() method to create a view scrubbed of nulls that we will use in the analysis.
 
 ### How do I get at a column of data?
-The basic column-extraction APIs are illustrated here:
+The basic column-access APIs are illustrated here:
 ```c#
-// Get the column with (zero-based) index 6.
-FrameColumn column6 = table.Columns[6];
+// Get the column with (zero-based) index 4.
+FrameColumn column4 = view.Columns[4];
 // Get the column named "Height".
-FrameColumn heightsColumn = table.Columns["Height"];
+FrameColumn heightsColumn = view.Columns["Height"];
 // Even easier way to get the column named "Height".
-FrameColumn alsoHeightsColumn = table["Height"];
+FrameColumn alsoHeightsColumn = view["Height"];
 ```
 From the FrameColumn object, you can get column properties such as Count and StorageType.
 You can also get individual column values, but only as objects, which is not how most statistics APIs
@@ -36,18 +38,21 @@ want them. To get column values as an IReadOnlyList of the type you need, use th
 using System.Collections.Generic;
 
 // Get heights as list of doubles
-IReadOnlyList<double> heights = table["Height"].As<double>();
+IReadOnlyList<double> heights = view["Height"].As<double>();
 ```
-This basic pattern for extracting a column as a list of values of a particular type will be used again and
-again in these examples. It is the key to passing Meta.Numerics.Data's data into Meta.Numerics.Statistics'
-statistical analysis APIs.
+This way to extract a column as a list of values of a particular type will be used again and
+again in our examples. It is the key to passing data-frame data into statistical analysis APIs.
+
+Note that when you access a column of data, you are not incurring any copy costs; you are just creating
+a read-only view into the existing storage. If you do need an independent, writeable copy, you can always use methods
+like ToList() and ToArray() from the System.Linq namespace to obtain one.
 
 ### How do I analyze a column of data as a sample?
 Here is code that produces summary statistics for height:
 ```c#
 using Meta.Numerics.Statistics;
 
-SummaryStatistics summary = new SummaryStatistics(table["Height"].As<double>());
+SummaryStatistics summary = new SummaryStatistics(view["Height"].As<double>());
 Console.WriteLine($"Count = {summary.Count}");
 Console.WriteLine($"Mean = {summary.Mean}");
 Console.WriteLine($"Standard Deviation = {summary.StandardDeviation}");
@@ -64,11 +69,12 @@ fit to parameterized distributions, and more.
 Let's see if the height differences between men and women are statistically significant by performing a t-test:
 ```c#
 IReadOnlyList<double> maleHeights =
-    table.Where<string>("Sex", s => s == "M").Columns["Height"].As<double>();
+    view.Where<string>("Sex", s => s == "M").Columns["Height"].As<double>();
 IReadOnlyList<double> femaleHeights =
-    table.Where<string>("Sex", s => s == "F").Columns["Height"].As<double>();
+    view.Where<string>("Sex", s => s == "F").Columns["Height"].As<double>();
 TestResult test = Univariate.StudentTTest(maleHeights, femaleHeights);
-Console.WriteLine($"{test.Statistic.Name} = {test.Statistic.Value}, P = {test.Probability}");
+Console.WriteLine($"{test.Statistic.Name} = {test.Statistic.Value}");
+Console.WriteLine($"P = {test.Probability}");
 ```
 Of course, this is not all you can do with columns of data representing distinct samples.
 Using the two-sample methods of the Univariate class, you can compare their medians using a Mann-Whitney test,
@@ -79,23 +85,27 @@ two samples using ANOVA or Kruskal-Wallis tests.
 Let's see how well we can predict weight as a linear function of height:
 ```c#
 LinearRegressionResult fit =
-    table["Weight"].As<double>().LinearRegression(table["Height"].As<double>());
+    view["Weight"].As<double>().LinearRegression(view["Height"].As<double>());
 Console.WriteLine($"Model weight = ({fit.Slope}) * height + ({fit.Intercept}).");
 Console.WriteLine($"Model explains {fit.RSquared * 100.0}% of variation.");
 ```
 Notice that we have used LinearRegression as an extension method on the output values. This allows the
 code to visually reflect the mathematical relationship implied by the model: _outputs_ ~ _function_ of _inputs_.
 
-Of course, this is not the only sort of analysis you can perform on bivariate samples. Using other methods
-of the Bivariate class, you can compute covariances and other multivariate moments, and do other, more complex regressions, including polynomial regression, non-linear regression, and logistic regressions.
+As with all our fitting routines, the returned fit parameters are of the type UncertainValue,
+which allows you to obtain error bars and confidence intervals as well as best-fit values.
+
+Of course, this linear regression is not the only sort of analysis you can perform on bivariate samples.
+Using other methods of the Bivariate class, you can compute covariances and other multivariate moments,
+and do other, more complex regressions, including polynomial regression, non-linear regression, and logistic regressions.
 
 ### How do I produce cross-tabs?
 Here is some code that produces a contingency table summarizing test results for male and female subjects:
 ```c#
 ContingencyTable<string, bool> contingency =
-    Bivariate.Crosstabs(table["Sex"].As<string>(), table["Result"].As<bool>());
+    Bivariate.Crosstabs(view["Sex"].As<string>(), view["Result"].As<bool>());
 Console.WriteLine($"Male incidence: {contingency.ProbabilityOfColumnConditionalOnRow(true, "M")}");
-Console.WriteLine($"Female incidence: {contingency.ProbabilityOfColumnConditionalOnRow(false, "F")}");
+Console.WriteLine($"Female incidence: {contingency.ProbabilityOfColumnConditionalOnRow(true, "F")}");
 Console.WriteLine($"Log odds ratio = {contingency.Binary.LogOddsRatio}");
 ```
 Once you have a contingency table, you can do all sort of other analysis, including chi square tests and
@@ -105,13 +115,13 @@ Fisher exact tests.
 Here is some code to fit a multi-linear model that uses the computed BMI value and the subject's sex
 to predict the boolean test result:
 ```c#
-table.AddComputedColumn("Bmi",
+view.AddComputedColumn("Bmi",
     r => ((double) r["Weight"]) / MoreMath.Sqr((double) r["Height"] / 100.0)
  );
 MultiLinearLogisticRegressionResult result = 
-    table["Result"].As<bool>().MultiLinearLogisticRegression(
-        table["Bmi"].As<double>(),
-        table["Sex"].As<string, double>(s => s == "M" ? 1.0 : 0.0)
+    view["Result"].As<bool>().MultiLinearLogisticRegression(
+        view["Bmi"].As<double>(),
+        view["Sex"].As<string, double>(s => s == "M" ? 1.0 : 0.0)
     );
 foreach (Parameter parameter in result.Parameters) {
     Console.WriteLine($"{parameter.Name} = {parameter.Estimate}");
